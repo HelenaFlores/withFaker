@@ -19,7 +19,6 @@ public class RandomUtils {
         return faker.name().lastName();
     }
 
-
     public String getRandomEmail() {
 
         return faker.internet().emailAddress();
@@ -36,94 +35,59 @@ public class RandomUtils {
 
     }
 
-      public int getRandomInt(int min, int max) {
+    public String getRandomGender() {
+
+        return faker.options().option("Male", "Female", "Other");
+    }
+
+    public String getRandomHobby() {
+
+        return faker.options().option("Sports", "Reading", "Music");
+    }
+
+    public String getRandomSubject() {
+
+        return faker.options().option("Hindi",
+                "English", "Maths", "Physics", "Chemistry", "Biology",
+                "Computer Science", "Commerce", "Accounting", "Economics",
+                "Arts", "Social Studies", "History", "Civics");
+    }
+
+    public String getRandomState() {
+
+        return faker.options().option("NCR", "Uttar Pradesh", "Haryana", "Rajasthan");
+    }
+
+    public String getRandomCity(String state) {
+        return switch (state) {
+
+            case "NCR" -> faker.options().option("Delhi", "Gurgaon", "Noida");
+            case "Uttar Pradesh" -> faker.options().option("Agra", "Lucknow", "Merrut");
+            case "Haryana" -> faker.options().option("Karnal", "Panipat");
+            case "Rajasthan" -> faker.options().option("Jaipur", "Jaiselmer");
+            default -> null;
+        };
+    }
+
+    public String getRandomYear() {
+
+        return String.format("%s", faker.number().numberBetween(1900, 2100));
+    }
+
+    public String getRandomDay() {
+
+        return String.format("%s", faker.number().numberBetween(10, 28));
+    }
+
+    public int getRandomInt(int min, int max) {
 
         return ThreadLocalRandom.current().nextInt(min, max + 1);
     }
 
-    public String getRandomItemFromArray(String[] array) {
-        int index = getRandomInt(0, array.length - 1);
-
-        return array[index];
-    }
-
-    public String getRandomGender() {
-        String[] genders = {"Male", "Female", "Other"};
-
-        return faker.numerify(getRandomItemFromArray(genders));
-    }
-
-    public String getRandomHobby() {
-        String[] hobby = {"Sports", "Reading", "Music"};
-
-        return faker.numerify(getRandomItemFromArray(hobby));
-    }
-
-    public String getRandomSubject() {
-        String[] subject = {"Hindi",
-                "English", "Maths", "Physics", "Chemistry", "Biology",
-                "Computer Science", "Commerce", "Accounting", "Economics",
-                "Arts", "Social Studies", "History", "Civics"};
-
-        return faker.numerify(getRandomItemFromArray(subject));
-    }
-
-    public String getRandomState() {
-        String[] state = {"NCR", "Uttar Pradesh", "Haryana", "Rajasthan"};
-
-        return faker.numerify(getRandomItemFromArray(state));
-    }
-
-    public String getRandomCity() {
-        String[] cityNCR = {"Delhi", "Gurgaon", "Noida"};
-        String[] cityUttarPradesh = {"Agra", "Lucknow", "Merrut"};
-        String[] cityHaryana = {"Karnal", "Panipat"};
-        String[] cityRajasthan = {"Jaipur", "Jaiselmer"};
-
-        String state = getRandomState();
-        String[] selectedCities = null;
-
-        if (state.equals("NCR")) {
-            selectedCities = cityNCR;
-        }
-        else if (state.equals("Uttar Pradesh")) {
-            selectedCities = cityUttarPradesh;
-        }
-        else if (state.equals("Haryana")) {
-            selectedCities = cityHaryana;
-        }
-        else if (state.equals("Rajasthan")) {
-            selectedCities = cityRajasthan;
-        }
-
-        return faker.numerify(getRandomItemFromArray(selectedCities));
-    }
-
     public String getRandomMonth() {
-        String[] monthRandom = {    "January", "February", "March", "April",
+
+        return faker.options().option("January", "February", "March", "April",
                 "May", "June", "July", "August", "September", "October",
-                "November", "December"
-        };
-
-        return faker.numerify(getRandomItemFromArray(monthRandom));
-    }
-
-    // 1900 - 2100
-    public String getRandomYear() {
-        String[] yearRandom = new String[201];
-        for (int i = 0; i <= 200; i++) {
-            yearRandom[i] = String.valueOf(1900 + i);
-        };
-
-        return faker.numerify(getRandomItemFromArray(yearRandom));
-    }
-
-    public String getRandomDay() {
-        String[] dayRandom = {"01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
-                "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
-                "21", "22", "23", "24", "25", "26", "27", "28"
-        };
-
-        return faker.numerify(getRandomItemFromArray(dayRandom));
+                "November", "December");
     }
 }

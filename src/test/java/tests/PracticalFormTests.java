@@ -30,7 +30,7 @@ public class PracticalFormTests extends TestBase {
         String hobby = randomUtils.getRandomHobby();
         String subject = randomUtils.getRandomSubject();
         String state = randomUtils.getRandomState();
-        String city = randomUtils.getRandomCity();
+        String city = randomUtils.getRandomCity(state);
         String month = randomUtils.getRandomMonth();
         String year = randomUtils.getRandomYear();
         String day = randomUtils.getRandomDay();
